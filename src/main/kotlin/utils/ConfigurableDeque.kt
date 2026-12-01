@@ -25,6 +25,11 @@ open class ConfigurableDeque<T>(
             Type.QUEUE -> list.add(value)
         }
     }
+    fun addAll(values: Iterable<T>) {
+        for (value in values) {
+            add(value)
+        }
+    }
     fun offer(value: T) = add(value)
     fun push(value: T) = add(value)
 

@@ -6,7 +6,7 @@ import java.util.*
 class SparseGrid<T> {
     val grid: MutableMap<Long, MutableMap<Long, T>> = mutableMapOf()
     val rowDomain = MutableMinMax(0, 0)
-    val columnComain = MutableMinMax(0, 0)
+    val columnDomain = MutableMinMax(0, 0)
 
     fun set(
         coordinate: Coordinate,
@@ -19,7 +19,7 @@ class SparseGrid<T> {
     fun set(coordinate: Coordinate, value: T) {
         grid.computeIfAbsent(coordinate.row) { mutableMapOf() }[coordinate.column] = value
         rowDomain.update(coordinate.row)
-        columnComain.update(coordinate.column)
+        columnDomain.update(coordinate.column)
     }
 
     fun getOrDefault(coordinate: Coordinate, defaultValue: T): T {
@@ -41,12 +41,23 @@ class SparseGrid<T> {
         }
         return acc
     }
+
+    fun asString(fn: (Long, Long, T?) -> String = { _, _, it -> it.toString() }): String = buildString {
+        for (row in rowDomain.min .. rowDomain.max) {
+            for (column in columnDomain.min .. columnDomain.max) {
+                append(fn(row, column, getValue(CoordinateImpl(row, column))))
+            }
+            appendLine()
+        }
+    }
+
+    override fun toString(): String = asString()
 }
 
 inline fun <reified T> SparseGrid<T>.toArrayGrid(): Grid<T?> {
     val grid = Array(rowDomain.size().toInt()) { row ->
-        Array(columnComain.size().toInt()) { column ->
-            grid[row + rowDomain.min]?.get(column + columnComain.min)
+        Array(columnDomain.size().toInt()) { column ->
+            grid[row + rowDomain.min]?.get(column + columnDomain.min)
         }
     }
     return ArrayGrid(grid)
@@ -264,16 +275,10 @@ inline fun <reified T, reified R> ArrayGrid<T>.mapIndexed(transform: (row: Int, 
     return ArrayGrid(grid)
 }
 
-inline fun <reified T> ArrayGrid<T>.transpose(defaultValue: T): ArrayGrid<T> {
-    val transposed = Array(dimension.width) {
-        Array(dimension.height) {
-            defaultValue
-        }
-    }
-
-    for (i in 0..<dimension.height) {
-        for (j in 0..<dimension.width) {
-            transposed[j][i] = this.grid[i][j]
+inline fun <reified T> ArrayGrid<T>.transpose(): ArrayGrid<T> {
+    val transposed = Array(dimension.width) { j ->
+        Array(dimension.height) { i ->
+            this.grid[i][j]
         }
     }
 

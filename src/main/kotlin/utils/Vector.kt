@@ -13,4 +13,8 @@ data class Vector(
     companion object {
         operator fun invoke(x: Int, y: Int) = Vector(x.toLong(), y.toLong())
     }
+
+    operator fun plus(other: Vector): Vector {
+        return Vector(x = this.x + other.x, y = this.y + other.y)
+    }
 }

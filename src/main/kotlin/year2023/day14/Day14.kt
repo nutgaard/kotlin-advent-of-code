@@ -2,7 +2,7 @@ package year2023.day14
 
 import utils.*
 
-const val dir = "day14"
+const val dir = "year2023/day14"
 fun main() {
     val testInputPart1 = readInput("${dir}/Part01_test")
     val testInputPart2 = readInput("${dir}/Part02_test")
@@ -18,7 +18,7 @@ fun main() {
 
 fun part1(input: List<String>): Int {
     return input.toCharGrid()
-        .transpose('X')
+        .transpose()
         .grid
         .map { applyGravity(it) }
         .sumOf { column ->

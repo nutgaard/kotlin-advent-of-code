@@ -1,0 +1,4 @@
+package posthog
+
+class PosthogTesting {
+}

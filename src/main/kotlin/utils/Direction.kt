@@ -50,6 +50,8 @@ enum class Direction(val row: Int, val column: Int) {
         }
     }
 
+    fun asVector() = Vector(x = column, y = row)
+
     fun inArrowNotation(): String {
         return when (this) {
             UP -> "^"

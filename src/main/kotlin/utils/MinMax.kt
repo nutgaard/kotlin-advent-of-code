@@ -10,6 +10,10 @@ data class MutableMinMax(var min: Long = Long.MAX_VALUE, var max: Long = Long.MI
     }
 
     fun size() = this.max - this.min + 1
+
+    operator fun contains(value: Long): Boolean {
+        return value >= min && value <= max
+    }
 }
 
 data class MinMax(val min: Long, val max: Long) {
